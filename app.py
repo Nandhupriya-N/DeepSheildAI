@@ -116,50 +116,42 @@ def load_json_data(filepath: Path):
         with open(filepath, "r", encoding="utf-8") as f:
             return json.load(f)
     return None
-
 @st.cache_data
 def load_csv_data(filepath: Path):
     """Safely loads CSV report tables."""
     if filepath.exists():
         return pd.read_csv(filepath)
     return None
-
 # ==============================================================================
 # Multi-Spectral Forensic Lens & Cryptographic Helpers
 # ==============================================================================
 def compute_sha256_bytes(data_bytes: bytes) -> str:
     """Computes a SHA-256 cryptographic checksum."""
     return hashlib.sha256(data_bytes).hexdigest()
-
 def compute_multi_spectral_lenses(image: Image.Image):
     """Generates multi-spectral forensic lenses: PRNU sensor noise, edge seam map, and thermal overlay."""
     img_rgb = image.convert("RGB")
     np_img = np.array(img_rgb)
-    gray = cv2.cvtColor(np_img, cv2.COLOR_RGB2GRAY)
-    
+    gray = cv2.cvtColor(np_img, cv2.COLOR_RGB2GRAY)   
     # 1. High-Frequency PRNU Sensor Noise Residual
     blur = cv2.GaussianBlur(gray, (5, 5), 1.0)
     res = np.abs(gray.astype(float) - blur.astype(float))
     norm_res = cv2.normalize(res, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
     noise_colored = cv2.applyColorMap(norm_res, cv2.COLORMAP_INFERNO)
     noise_colored = cv2.cvtColor(noise_colored, cv2.COLOR_BGR2RGB)
-    
     # 2. Laplacian Boundary Seam Discontinuity Heatmap
     lap = cv2.Laplacian(gray, cv2.CV_64F)
     norm_lap = cv2.normalize(np.abs(lap), None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
     lap_colored = cv2.applyColorMap(norm_lap, cv2.COLORMAP_JET)
-    lap_colored = cv2.cvtColor(lap_colored, cv2.COLOR_BGR2RGB)
-    
+    lap_colored = cv2.cvtColor(lap_colored, cv2.COLOR_BGR2RGB)   
     # 3. Frequency Discrepancy Map (High-Pass Contrast Map)
     high_pass = cv2.addWeighted(np_img, 1.5, cv2.GaussianBlur(np_img, (0, 0), 3.0), -0.5, 0)
-    
     return {
         "original": img_rgb,
         "noise_residual": Image.fromarray(noise_colored),
         "boundary_seam": Image.fromarray(lap_colored),
         "high_pass": Image.fromarray(high_pass)
     }
-
 def generate_forensic_certificate_html(media_name: str, media_type: str, verdict: str,
                                       confidence: float, risk_tier: str, sha256_hash: str,
                                       latency_ms: float, telemetry: dict) -> str:
@@ -234,8 +226,7 @@ def run_image_inference(image: Image.Image, model):
     else:
         predicted_label = "REAL"
         confidence_percent = (1.0 - raw_prob) * 100.0
-        risk_tier = "MINIMAL RISK (AUTHENTIC CAPTURE)"
-        
+        risk_tier = "MINIMAL RISK (AUTHENTIC CAPTURE)"  
     return {
         "predicted_label": predicted_label,
         "confidence_percent": confidence_percent,
