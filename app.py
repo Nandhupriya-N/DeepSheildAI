@@ -11,7 +11,6 @@ import tempfile
 from pathlib import Path
 from datetime import datetime
 import base64
-
 import streamlit as st
 import numpy as np
 import pandas as pd
@@ -19,11 +18,9 @@ from PIL import Image
 import cv2
 import matplotlib.pyplot as plt
 import seaborn as sns
-
 # Suppress TensorFlow logging warnings
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
-
 # ==============================================================================
 # Streamlit Page Configuration
 # ==============================================================================
@@ -33,7 +30,6 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
 # ==============================================================================
 # Project Root & Path Resolution
 # ==============================================================================
@@ -48,20 +44,17 @@ PREDICTIONS_DIR = OUTPUTS_DIR / "predictions"
 SAMPLES_DIR = OUTPUTS_DIR / "sample_test_images"
 DATASETS_DIR = PROJECT_ROOT / "datasets"
 VIDEO_RAW_DIR = DATASETS_DIR / "video_deepfake" / "raw"
-
 # Model paths
 IMAGE_MODEL_PATH = MODELS_DIR / "image_model.keras"
 IMAGE_CLASS_MAPPING_PATH = MODELS_DIR / "class_mapping.json"
 IMAGE_METRICS_PATH = REPORTS_DIR / "image_model_metrics.json"
 IMAGE_HISTORY_PATH = REPORTS_DIR / "training_history.csv"
-
 VIDEO_MODEL_PATH = MODELS_DIR / "video_model.keras"
 VIDEO_CLASS_MAPPING_PATH = MODELS_DIR / "video_class_mapping.json"
 VIDEO_METRICS_PATH = REPORTS_DIR / "video_model_metrics.json"
 VIDEO_HISTORY_PATH = REPORTS_DIR / "video_training_history.csv"
 MULTI_DATASET_AUDIT_PATH = PREDICTIONS_DIR / "multi_dataset_predictions_audit.csv"
 CROSS_DATASET_METRICS_PATH = REPORTS_DIR / "cross_dataset_benchmark_metrics.json"
-
 @st.cache_data
 def get_background_base64() -> str:
     """Encodes the high-resolution forensic background wallpaper to base64."""
@@ -69,7 +62,6 @@ def get_background_base64() -> str:
         with open(BACKGROUND_IMAGE_PATH, "rb") as f:
             return base64.b64encode(f.read()).decode("utf-8")
     return ""
-
 # ==============================================================================
 # Model & Asset Caching (Image & Video)
 # ==============================================================================
@@ -104,7 +96,6 @@ def load_video_detector():
         return model, None
     except Exception as e:
         return None, str(e)
-
 @st.cache_resource(show_spinner=False)
 def load_video_feature_extractor():
     """Loads the ImageNet pretrained EfficientNetB0 backbone for video feature extraction."""
@@ -118,7 +109,6 @@ def load_video_feature_extractor():
         return extractor, None
     except Exception as e:
         return None, str(e)
-
 @st.cache_data
 def load_json_data(filepath: Path):
     """Safely loads JSON metadata."""
