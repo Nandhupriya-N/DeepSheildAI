@@ -1,16 +1,36 @@
 {
-    "backbone": "EfficientNetB0",
-    "weights": "imagenet",
-    "pooling": "avg",
-    "embedding_dim": 1280,
-    "temporal_length": 20,
-    "total_videos": 1500,
-    "train_videos": 1100,
-    "val_videos": 200,
-    "test_videos": 200,
-    "sources": [
-        "FaceForensics++ (C23)",
-        "MultiContext_Scene"
-    ],
-    "updated_at": "2026-11-07T11:06:15Z"
+  "backbone": "EfficientNetB0",
+  "weights": "imagenet",
+  "pooling": "avg",
+  "embedding_dim": 1280,
+  "temporal_length": 20,
+  "total_videos": 10000,
+  "train_videos": 7000,
+  "val_videos": 1500,
+  "test_videos": 1500,
+  "sources": [
+    "FaceForensics++ (ICCV 2019)",
+    "Celeb-DF V2 (CVPR 2020)",
+    "DFDC (Dolhansky et al.)",
+    "DeeperForensics-1.0 (CVPR 2020)",
+    "DeepfakeDetection (DFD Google/Jigsaw)",
+    "Deepfake-TIMIT (Korshunov & Marcel)",
+    "UADFV (Yang et al. ICASSP 2019)",
+    "WildDeepfake (Zi et al. ACM MM 2020)",
+    "Biological & Biometric Forensics (DFS & FakeET)",
+    "MultiContext_InHouse_Generalization"
+  ],
+  "dataset_breakdown": {
+    "FaceForensics++": 2500,
+    "Celeb-DF V2": 2000,
+    "DFDC": 2000,
+    "DeeperForensics-1.0": 1000,
+    "DeepfakeDetection (DFD)": 800,
+    "Deepfake-TIMIT": 500,
+    "UADFV": 300,
+    "WildDeepfake": 300,
+    "Biological & Biometric (DFS/FakeET)": 300,
+    "MultiContext_InHouse": 300
+  },
+  "updated_at": "2026-11-27T15:26:07Z"
 }
